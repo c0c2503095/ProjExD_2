@@ -5,7 +5,6 @@ import sys
 import time
 import pygame as pg
 
-
 WIDTH, HEIGHT = 1100, 650
 DELTA = {
     pg.K_UP: (0, -5),  # 上矢印キー
@@ -14,7 +13,6 @@ DELTA = {
     pg.K_RIGHT: (+5, 0),  # 右矢印キー
 }
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-
 
 def check_bound(rct: pg.Rect) -> tuple[bool, bool]:
     """
@@ -53,7 +51,6 @@ def  init_bb_img() -> tuple[list[pg.Surface], list[int]]:#課題2
         bb_img.set_colorkey((0, 0, 0))
         bb_imgs.append(bb_img)
     return bb_imgs, bb_accs
-
 
 def get_kk_imgs() -> dict[tuple[int, int], pg.Surface]:#課題3
     img0 = pg.transform.rotozoom(pg.image.load("fig/3.png"), 0, 0.9)
@@ -110,7 +107,6 @@ def main():
             gameover(screen)
             return
         
-
         screen.blit(bg_img, [0, 0]) 
 
         key_lst = pg.key.get_pressed()
@@ -142,7 +138,6 @@ def main():
         avy = vy * bb_accs[idx]
         bb_rct.move_ip(avx, avy)
 
-        bb_rct.move_ip(vx, vy)
         yoko, tate = check_bound(bb_rct)
         if not yoko:  # 横方向にはみ出ていたら
             vx *= -1
@@ -152,7 +147,6 @@ def main():
         pg.display.update()
         tmr += 1
         clock.tick(50)
-
 
 if __name__ == "__main__":
     pg.init()
